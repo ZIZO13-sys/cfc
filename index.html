@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>أحلى حاجة حصلت لي ❤️</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #ff2d55;
+            --secondary: #2b2d42;
+            --accent: #ffd166;
+            --bg: #fff0f3;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Cairo', sans-serif; }
+        body { background: var(--bg); overflow-x: hidden; }
+
+        /* Navigation */
+        nav {
+            background: #fff;
+            padding: 15px;
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            position: fixed;
+            bottom: 0; width: 100%;
+            box-shadow: 0 -5px 20px rgba(0,0,0,0.1);
+            z-index: 1000;
+        }
+
+        nav button {
+            background: none; border: none; padding: 10px 15px;
+            font-weight: bold; color: var(--secondary); cursor: pointer;
+            border-radius: 10px; transition: 0.3s;
+        }
+
+        nav button.active { background: var(--primary); color: white; }
+
+        /* Pages logic */
+        .page { display: none; min-height: 100vh; padding: 40px 20px 100px; animation: fadeIn 0.5s; }
+        .page.active { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* Page 1: Home */
+        .home-hero h1 { font-size: 3rem; color: var(--primary); margin-bottom: 10px; }
+        .home-hero p { font-size: 1.2rem; color: #666; }
+        .heart-icon { font-size: 5rem; color: var(--primary); animation: beat 0.8s infinite alternate; }
+        @keyframes beat { to { transform: scale(1.2); } }
+
+        /* Page 2: Love Letter */
+        .letter-box { background: white; padding: 30px; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); max-width: 500px; line-height: 1.8; border-right: 5px solid var(--primary); }
+        .letter-box h2 { color: var(--primary); margin-bottom: 15px; }
+
+        /* Page 3: The Rigged Game */
+        #game { position: relative; }
+        .game-container { background: white; padding: 40px; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); }
+        .btn-container { display: flex; gap: 20px; justify-content: center; margin-top: 30px; position: relative; height: 100px; align-items: center; }
+        
+        #noBtn { position: absolute; transition: 0.2s; z-index: 10; }
+
+        /* Buttons */
+        .btn { background: var(--primary); color: white; padding: 12px 25px; border-radius: 50px; text-decoration: none; display: inline-block; margin-top: 20px; border: none; cursor: pointer; font-size: 1.1rem; }
+        .whatsapp-btn { background: #25d366; color: white; padding: 15px 30px; border-radius: 50px; text-decoration: none; font-weight: bold; margin-top: 30px; display: inline-block; box-shadow: 0 4px 15px rgba(37, 211, 102, 0.3); }
+    </style>
+</head>
+<body>
+
+    <section id="home" class="page active">
+        <div class="heart-icon">❤️</div>
+        <div class="home-hero">
+            <h1>يا برنسيسة قلبي</h1>
+            <p>الموقع ده معمول مخصوص عشانك، عشان إنتي أغلى حاجة عندي في الدنيا دي.</p>
+            <button class="btn" onclick="showPage('letter')">ادخلي شوفي المفاجأة</button>
+        </div>
+    </section>
+
+    <section id="letter" class="page">
+        <div class="letter-box">
+            <h2>بصي بقى </h2>
+            <p>من ساعة ما دخلتي حياتي وكل حاجة اتغيرت، بقيت بشوف الدنيا أحلى بيكي. إنتي مش بس حبيبتي، إنتي صاحبتي وأختي وكل دنيتي.</p>
+            <p>عايز أقولك إني هفضل جنبك في الحلوة والمرة، ومش هسيبك أبداً طول ما فيّ نَفَس. ضحكتك دي عندي بالدنيا وما فيها، فيا رب تفضلي منورة حياتي بضحكتك دي دايماً.</p>
+            <p><b>بحبك ياروح قلبي! ❤️</b></p>
+        </div>
+    </section>
+
+    <section id="game" class="page">
+        <div class="game-container">
+            <h2>سؤال مهم جداً..</h2>
+            <p style="font-size: 1.5rem; margin-top: 10px;">إنتي بتحبيني قد إيه؟</p>
+            
+            <div class="btn-container">
+                <button class="btn" onclick="winGame()">أنا بحبك أكتر بكتير! ❤️</button>
+                
+                <button class="btn" id="noBtn" onmouseover="moveButton()" onclick="moveButton()" style="background: var(--secondary);">إنتي اللي بتحبني أكتر 😜</button>
+            </div>
+
+            <div id="winMessage" style="display:none; margin-top: 20px; color: var(--primary); font-weight: bold; font-size: 1.3rem;">
+                عارف والله.. انا بموت فيكي يا ست البنات! 😍
+            </div>
+            
+            <a href="https://wa.me/201283122901" class="whatsapp-btn">دوسي هناااا💬</a>
+        </div>
+    </section>
+
+    <nav>
+        <button onclick="showPage('home')" id="btn-home" class="active">الرئيسية</button>
+        <button onclick="showPage('letter')" id="btn-letter">كلام من القلب</button>
+        <button onclick="showPage('game')" id="btn-game">لعبة سريعة</button>
+    </nav>
+
+    <script>
+        // نظام التنقل بين الصفحات
+        function showPage(pageId) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+            
+            document.getElementById(pageId).classList.add('active');
+            document.getElementById('btn-' + pageId).classList.add('active');
+        }
+
+        // حركة الزرار الهارب (عشان هي متعرفش تدوس عليه)
+        function moveButton() {
+            const btn = document.getElementById('noBtn');
+            const x = Math.random() * (window.innerWidth - btn.offsetWidth);
+            const y = Math.random() * (window.innerHeight - btn.offsetHeight - 100);
+            
+            btn.style.position = 'fixed';
+            btn.style.left = x + 'px';
+            btn.style.top = y + 'px';
+        }
+
+        // لما تدوس على الزرار بتاعك
+        function winGame() {
+            document.getElementById('winMessage').style.display = 'block';
+            document.getElementById('noBtn').style.display = 'none';
+        }
+    </script>
+</body>
+</html>
